@@ -31,13 +31,46 @@ nav a {
   white-space: nowrap; 
 }
 
+ h1 {
+    color: #D61E1E;
+    font-size: 36px;
+    text-align: center;
+}
+
 .home section {
-    width: 40%;
-    margin-right: auto;
+    /* width: 40%;
+    margin-right: auto; */
     color: #ffff;
     border: 2px solid #000;   
     border-radius: 8px;          
     padding: 16px;               
     margin-bottom: 16px;         
     background-color: #566EDB;   
+}
+
+Footer {
+    background-color: #D61E1E;
+    padding: 20px;
+    text-align: center;
+    color: #eee;
+    font-size: 20px;
+}
+
+.layout-home {    
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 0 20px;
+    align-items: center;
+}
+
+.home-image {
+    width: 60%;
+    border-radius: 8px;
+     padding: 20px;
+}
+
+.boxes {
+    flex: 1;
 }
