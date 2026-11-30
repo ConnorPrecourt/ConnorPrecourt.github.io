@@ -1,0 +1,43 @@
+header {
+    display: flex;
+    align-items: center;
+    padding: 0px 20px;
+    background-color: #F7EBE8;
+} 
+
+/* Nav BTU LOGO Styles */
+header p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+nav {
+  display: contents;                 
+}
+
+ul {
+  display: flex;
+  list-style: none; 
+  gap: 16px;
+  margin: 0;
+  margin-left: auto;  /* Pushes the navigation links to the right */
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #444140;
+  white-space: nowrap; 
+}
+
+.home section {
+    width: 40%;
+    margin-right: auto;
+    color: #ffff;
+    border: 2px solid #000;   
+    border-radius: 8px;          
+    padding: 16px;               
+    margin-bottom: 16px;         
+    background-color: #566EDB;   
+}
