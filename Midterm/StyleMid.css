@@ -73,10 +73,10 @@ Footer {
 }
 
 .side-title {
-  writing-mode: vertical-rl;   /* text runs top to bottom */
-  text-align: center;          /* centers it vertically along the side */
+  writing-mode: vertical-rl;   
+  text-align: center;         
   margin: 0;
-  white-space: nowrap;         /* keeps it on one line */
+  white-space: nowrap;         
 }
 
 
