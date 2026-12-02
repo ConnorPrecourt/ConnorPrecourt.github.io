@@ -192,10 +192,8 @@
     </text>
   </svg>
 
-  <!-- phone number box -->
+  
   <div class="number-box">___-___-____</div>
-
-  <!-- wheel with pointer and numbers -->
   <div class="dial">
     <div class="wheel">
       <div class="pointer"></div>
@@ -213,49 +211,82 @@
     <span class="num" style="--i: 9">9</span>
   </div>
 
-  <!-- buttons -->
   <div class="buttons">
     <button id="tryAgainBtn">Try Again</button>
     <button id="submitBtn">Submit</button>
   </div>
 
 <script>
-    const wheel = document.getElementById("wheel");
-    const pointer = document.getElementById("pointer");
-    const NumBox = document.getElementById("number-box");
+    const wheel = document.querySelector(".wheel");
+    const pointer = document.querySelector(".pointer");
+    const numBox = document.querySelector(".number-box");
+    const nums = document.querySelectorAll(".num");
     const tryAgainBtn = document.getElementById("tryAgainBtn");
     const submitBtn = document.getElementById("submitBtn");
 
-    const wheel_size = 340; // whole area, including the numbers    
-    const wheel_radius = 150; // how far the numbers sit from the center
-    const speed = 0.8; // speed of the wheel spin
+    const speed = 0.8; // speed of the wheel spin 
 
-    let angle = 0; 
-    let digits = ""; // store the digits as they are generated
+    let angle = 0;     // where the pointer is 0 = straight up
+    let digits = "";   
     let spinning = true;
-    const numberEls = [];
 
-    for (let i = 0; i < 10; i++) {
-      const num = document.createElement("div");
-      num.className = "number";
-      num.textContent = i;
+    // pointer spin
+    pointer.style.transformOrigin = "50% 100%";
+    wheel.style.cursor = "pointer";
 
-      const rad = (i * 36) * Math.PI / 180;
-      const center = wheel_size / 2;
-      const x = center + wheel_radius * Math.sin(rad) - 20; 
-      const y = center - wheel_radius * Math.cos(rad) - 20;
-
-      num.style.left = x + "px";
-      num.style.top = y + "px";
-      wheel.appendChild(num);
-      numberEls.push(num);
+    // which number the pointer is on
+    function currentNumber() {
+      return Math.round(angle / 36) % 10;
     }
 
+    // format for the the phone number
+    function formatPhone(d) {
+      const f = d.padEnd(10, "_");
+      return f.slice(0, 3) + "-" + f.slice(3, 6) + "-" + f.slice(6, 10);
+    }
 
+    // spin the pointer 
+    function spin() {
+      if (spinning) {
+        angle = (angle + speed) % 360;
+        pointer.style.transform = "translateX(-50%) rotate(" + angle + "deg)";
 
+        // light up the number the pointer is on so you know when you sould be clicking
+        const current = currentNumber();
+        for (let i = 0; i < nums.length; i++) {
+          if (i === current) {
+            nums[i].style.color = "#FFD84D";
+          } else {
+            nums[i].style.color = "white";
+          }
+        }
+      }
+      // makes the pointer spin continuously and smothly 
+      requestAnimationFrame(spin);
+    }
 
+    // clicking the wheel adds the number the pointer is on to the phone number
+    wheel.addEventListener("click", function () {
+      if (digits.length >= 10) return;
 
+      digits += currentNumber();
+      numBox.textContent = formatPhone(digits);
 
+      // stop at 10 digs
+      if (digits.length === 10) {
+        spinning = false;
+      }
+    });
+
+    // restart button
+    tryAgainBtn.addEventListener("click", function () {
+      digits = "";
+      angle = 0;
+      spinning = true;
+      numBox.textContent = formatPhone(digits);
+    });
+
+    spin(); // start the spinning 
 </script>
 
 
