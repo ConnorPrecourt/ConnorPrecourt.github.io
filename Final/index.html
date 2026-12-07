@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insert Phone Number</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background-color: #3C4F76;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* ---------- header ---------- */
+    .header {
+      display: block;
+      width: 100%;
+      max-width: 1000px;
+      margin: 40px auto 0 auto;
+    }
+
+    .header text {
+      font-family: 'Bungee', Arial, sans-serif;
+      fill: white;
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    /* ---------- phone number box ---------- */
+    .number-box {
+      width: fit-content;
+      margin: 10px auto 40px auto;
+      padding: 15px 30px;
+      background-color: white;
+      color: #383F51;
+      font-family: 'Courier New', monospace;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      border-radius: 8px;
+    }
+
+    /* ---------- wheel ---------- */
+    .dial {
+      --size: 340px;   /* whole area, including the numbers */
+      --radius: 150px; /* how far the numbers sit from the center */
+      position: relative;
+      width: var(--size);
+      height: var(--size);
+      margin: 0 auto;
+    }
+
+    .wheel {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      right: 40px;
+      bottom: 40px;
+      background-color: #383F51;
+      border: 4px solid white;
+      border-radius: 50%;
+    }
+
+    /* the pointer (like a clock hand pointing up) */
+    .pointer {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      width: 6px;
+      height: 40%;
+      background-color: white;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    /* triangle tip on the pointer */
+    .pointer::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 16px solid white;
+    }
+
+    /* dot in the middle of the wheel */
+    .center-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      background-color: white;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* the numbers 0-9 around the wheel */
+    .num {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      margin: -20px 0 0 -20px;
+      line-height: 40px;
+      text-align: center;
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      /* spin to the right angle, push out, then spin back so the number stays upright */
+      transform: rotate(calc(var(--i) * 36deg))
+                 translateY(calc(var(--radius) * -1))
+                 rotate(calc(var(--i) * -36deg));
+    }
+
+    /* ---------- buttons ---------- */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .buttons button {
+      background-color: #383F51;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* ---------- phone screens ---------- */
+    @media (max-width: 600px) {
+      .header {
+        margin-top: 20px;
+        padding: 0 10px;
+        box-sizing: border-box;
+      }
+
+      .number-box {
+        font-size: 22px;
+        padding: 12px 20px;
+        margin-bottom: 25px;
+      }
+
+      .dial {
+        --size: 270px;
+        --radius: 118px;
+      }
+
+      .wheel {
+        top: 32px;
+        left: 32px;
+        right: 32px;
+        bottom: 32px;
+      }
+
+      .num {
+        font-size: 20px;
+      }
+
+      .buttons {
+        gap: 15px;
+        margin: 30px 0;
+      }
+
+      .buttons button {
+        font-size: 16px;
+        padding: 12px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- arched header -->
+  <svg class="header" viewBox="0 0 1200 260">
+    <!-- the invisible curve the text follows -->
+    <path id="arch" d="M 60 320 Q 600 0 1140 320" fill="none" />
+    <text>
+      <textPath href="#arch" startOffset="50%" text-anchor="middle">
+        Insert Phone Number
+      </textPath>
+    </text>
+  </svg>
+
+  
+  <div class="number-box">___-___-____</div>
+  <div class="dial">
+    <div class="wheel">
+      <div class="pointer"></div>
+      <div class="center-dot"></div>
+    </div>
+    <span class="num" style="--i: 0">0</span>
+    <span class="num" style="--i: 1">1</span>
+    <span class="num" style="--i: 2">2</span>
+    <span class="num" style="--i: 3">3</span>
+    <span class="num" style="--i: 4">4</span>
+    <span class="num" style="--i: 5">5</span>
+    <span class="num" style="--i: 6">6</span>
+    <span class="num" style="--i: 7">7</span>
+    <span class="num" style="--i: 8">8</span>
+    <span class="num" style="--i: 9">9</span>
+  </div>
+
+  <div class="buttons">
+    <button id="tryAgainBtn">Try Again</button>
+    <button id="submitBtn">Submit</button>
+  </div>
+
+<script>
+    const wheel = document.querySelector(".wheel");
+    const pointer = document.querySelector(".pointer");
+    const numBox = document.querySelector(".number-box");
+    const nums = document.querySelectorAll(".num");
+    const tryAgainBtn = document.getElementById("tryAgainBtn");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let speed = -5; // speed of the wheel spin 
+
+    let angle = 0;     // where the pointer is 0 = straight up
+    let digits = "";   
+    let spinning = true;
+
+    // pointer spin
+    pointer.style.transformOrigin = "50% 100%";
+    wheel.style.cursor = "pointer";
+
+    // which number the pointer is on
+    function currentNumber() {
+      return ((Math.round(angle / 36) % 10) +10) % 10; 
+    }
+
+    function randomizeSpin() {
+      speed = 0;  
+      while (speed === 0) {
+        speed = Math.floor(Math.random() * 21) - 10; // random speed between -10 and 10
+      }
+    }
+
+
+
+    // format for the the phone number
+    function formatPhone(d) {
+      const f = d.padEnd(10, "_");
+      return f.slice(0, 3) + "-" + f.slice(3, 6) + "-" + f.slice(6, 10);
+    }
+
+    // spin the pointer 
+    function spin() {
+      if (spinning) {
+        angle = (angle + speed) % 360;
+        pointer.style.transform = "translateX(-50%) rotate(" + angle + "deg)";
+
+        // light up the number the pointer is on so you know when you sould be clicking
+        const current = currentNumber();
+        for (let i = 0; i < nums.length; i++) {
+          if (i === current) {
+            nums[i].style.color = "#FFD84D";
+          } else {
+            nums[i].style.color = "white";
+          }
+        }
+      }
+      // makes the pointer spin continuously and smothly
+      requestAnimationFrame(spin);
+    }
+
+    // clicking the wheel adds the number the pointer is on to the phone number
+    wheel.addEventListener("click", function () {
+      if (digits.length >= 10) return;
+
+      digits += currentNumber();
+      numBox.textContent = formatPhone(digits);
+      randomizeSpin(); // new random speed on every click
+      // stop the spining at 10 digs
+      if (digits.length === 10) {
+        spinning = false;
+      }
+    });
+
+    // restart button
+    tryAgainBtn.addEventListener("click", function () {
+      digits = "";
+      angle = 0;
+      spinning = true;
+      numBox.textContent = formatPhone(digits);
+    });
+
+    spin(); // start the spinning 
+</script>
+
+
+
+</body>
+</html>
