@@ -15,8 +15,10 @@ header p {
 nav {
   display: contents;                 
 }
-
-ul {
+body {
+    margin: 0;
+}
+.nav-right {
   display: flex;
   list-style: none; 
   gap: 16px;
@@ -39,8 +41,6 @@ nav a {
 }
 
 .home section {
-    /* width: 40%;
-    margin-right: auto; */
     color: #ffff;
     border: 2px solid #000;   
     border-radius: 8px;          
@@ -64,27 +64,14 @@ Footer {
     padding: 0 20px;
     align-items: center;
 }
-
 .home-image {
     border: 2px solid #000;
     width: 60%;
     border-radius: 8px;
 }
 
-/* .side-title {
-  writing-mode: vertical-rl;   
-  text-align: center;         
-  margin: 0;
-  white-space: nowrap;         
-} */
-
-
-/* Staff page */
-
-
+/* staff */
 .Staff section {
-    /* width: 40%;
-    margin-right: auto; */
     color: #ffff;
     border: 2px solid #000;   
     border-radius: 8px;          
@@ -95,10 +82,11 @@ Footer {
 }
 
 .Staff section h2 {
-    color: #D61E1E;
+    color: #eee;
     font-size: 30px;
     text-align: center;
 }
+
 
 .Staff image {
     border: 2px solid #000;
